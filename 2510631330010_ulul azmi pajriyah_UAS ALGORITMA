@@ -1,0 +1,37 @@
+import matplotlib.pyplot as plt
+def simulasi_glbb(v0, a, t_max, dt):
+    waktu = []
+    posisi = []
+    kecepatan = []
+    t = 0
+
+    while t <= t_max:
+        v = v0 + a * t
+        x = v0 * t + 0.5 * a * (t ** 2)
+
+        waktu.append(t)
+        posisi.append(x)
+        kecepatan.append(v)
+
+        if v >= 20:
+            print(f"Kecepatan mencapai 20 m/s pada t = {t:.2f} detik")
+        
+        t += dt
+
+    return waktu, posisi, kecepatan
+v0 = float(input("Masukkan kecepatan awal: "))
+a = float(input("Masukkan percepatan: "))
+t_max = float(input("Masukkan waktu simulasi: "))
+
+waktu, posisi, kecepatan = simulasi_glbb(v0, a, t_max, 0.1)
+plt.figure(figsize=(12,5))
+
+plt.subplot(1,2,1)
+plt.plot(waktu, posisi)
+plt.title("Posisi vs Waktu")
+
+plt.subplot(1,2,2)
+plt.plot(waktu, kecepatan)
+plt.title("Kecepatan vs Waktu")
+
+plt.show()
